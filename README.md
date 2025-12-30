@@ -1,70 +1,69 @@
-# Getting Started with Create React App
+🎬 Movie App Reloaded 
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A full-stack application built to explore authentication flows, data ownership, caching strategies, and scalable state management using React and Node.js.
 
-## Available Scripts
+The project emphasizes architectural clarity and intentional trade-offs, prioritizing predictable behavior and maintainability over feature breadth.
 
-In the project directory, you can run:
+✨ Core Capabilities
+	•	Authenticated user flow with protected API routes
+	•	Movie and TV browsing via third-party API integration
+	•	User-specific saved movie lists
+	•	Centralized client-side state management
+	•	Backend authorization middleware
+	•	Robust routing and fallback handling
+  
+Centralized State Ownership
 
-### `npm start`
+Shared data (movies, TV shows, auth state) is managed centrally via context rather than duplicated across components. This enforces a single source of truth, reducing bugs caused by inconsistent state across routes.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Local component state is reserved strictly for ephemeral UI concerns.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Fetch Policy & Caching
 
-### `npm test`
+Instead of refetching on every navigation event, the application caches data for the duration of a session. This approach:
+	•	Improves perceived performance
+	•	Reduces API usage
+	•	Avoids unnecessary loading states
+Authentication & Security
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Authentication state is decoupled from persistence.
+JWTs are stored in localStorage only for persistence, while application state determines access control. Protected routes and backend middleware enforce authorization consistently across the stack.
 
-### `npm run build`
+🛠 Debugging & Problem-Solving
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Key challenges addressed:
+	•	Eliminated routing bugs caused by mismatched auth state and persisted tokens by enforcing a single authoritative auth source.
+	•	Prevented duplicate API requests caused by component lifecycle events through centralized fetch control.
+	•	Resolved async state timing issues by moving fetch and loading responsibility into the data layer rather than UI components.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+These problems highlighted the importance of state ownership boundaries and defensive design in React applications.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+🔁 What I’d Improve Next
+	•	Implement cache expiration and background revalidation
+	•	Add request retries and improved error boundaries
+	•	Expand backend validation and authorization rules
+	•	Introduce basic test coverage for reducers and API endpoints
 
-### `npm run eject`
+🎯 Project Intent
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+This project serves as:
+	•	A demonstration of full-stack data flow
+	•	An exploration of React architectural patterns
+	•	A practical exercise in debugging real-world issues
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+It reflects iterative experimentation and refactoring rather than a linear build process.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Tech Stack
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Frontend
+	•	React
+	•	React Router
+	•	Context API
+	•	Axios
+	•	Bootstrap
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Backend
+	•	Node.js
+	•	Express
+	•	MongoDB / Mongoose
+	•	JWT Authentication
